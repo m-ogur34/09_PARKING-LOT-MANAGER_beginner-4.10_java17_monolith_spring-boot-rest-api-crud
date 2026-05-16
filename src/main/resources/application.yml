@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: parking-lot-manager
+
+  # H2 in-memory database konfigürasyonu
+  datasource:
+    url: jdbc:h2:mem:parkingdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    #       ^^^^^^^^^^^^^^^^^^^
+    #       mem:parkingdb → uygulama kapandığında veriler kaybolur
+    #       DB_CLOSE_DELAY=-1 → son bağlantı kapanınca DB kapanmasın
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    # DDL Auto seçenekleri:
+    #   create        → başlangıçta tabloları oluştur, restart'ta sil-tekrar-oluştur
+    #   create-drop   → başlangıçta oluştur, kapanışta sil (test için)
+    #   update        → entity değişikliklerini DB'ye yansıt (prod'da tehlikeli!)
+    #   validate      → DB ile entity'yi karşılaştır, uyuşmuyorsa hata
+    #   none          → Hibernate hiçbir şey yapmasın (Liquibase/Flyway kullan)
+    hibernate:
+      ddl-auto: create-drop
+
+    show-sql: true         # Çalışan SQL'leri konsola yaz (öğrenme için ideal)
+    format-sql: true       # SQL'i okunabilir biçimde göster
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  # H2 Web Console (http://localhost:8080/h2-console)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# Otopark konfigürasyonu (application property custom değerleri)
+parking:
+  total-slots: 50       # Toplam park yeri
+  hourly-rate: 15.0     # Saatlik ücret (TL)
+  daily-max: 150.0      # Günlük maksimum ücret
+  grace-period: 15      # Ücretsiz tolerans süresi (dakika)
+
+server:
+  port: 8080
